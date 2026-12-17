@@ -21,6 +21,7 @@ gempa, termasuk waktu, koordinat, kedalaman, dan potensi tsunami.
 - **Penanganan status data** dengan `FutureBuilder`: loading, success, dan error
   (dengan tombol "Coba Lagi").
 - **Tarik untuk menyegarkan** data tanpa mengosongkan daftar.
+- **Halaman Gempa Dirasakan** (baru di UAS): daerah yang merasakan getaran dan skala MMI.
 - **Halaman Tentang Data**: sumber data dan skala magnitudo.
 
 ## Teknologi dan Package
@@ -37,13 +38,12 @@ Pemrograman asinkron memakai `async`/`await`, `Future`, dan `FutureBuilder`.
 
 Data berasal dari Badan Meteorologi, Klimatologi, dan Geofisika (BMKG):
 
-```
+
 GET https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json
-```
+
 
 Struktur respons (dipersingkat):
 
-```json
 {
   "Infogempa": {
     "gempa": [
@@ -62,60 +62,39 @@ Struktur respons (dipersingkat):
     ]
   }
 }
-```
+
 
 Tidak semua field dipakai. Aplikasi menampilkan field yang relevan dengan tujuan
 pemantauan gempa. Sumber data: BMKG.
 
 ## Struktur Proyek
 
-```
+
 lib/
 ├── main.dart                          # titik masuk aplikasi
 ├── models/earthquake.dart             # class model + fromJson
+├── models/felt_earthquake.dart        # model gempa dirasakan (UAS)
 ├── services/earthquake_api_service.dart  # permintaan HTTP dan penanganan error
 ├── screens/
 │   ├── home_screen.dart               # daftar gempa (FutureBuilder)
 │   ├── detail_screen.dart             # detail satu gempa
+│   ├── felt_screen.dart               # gempa dirasakan (UAS)
 │   └── about_screen.dart              # sumber data dan skala magnitudo
 ├── widgets/                           # kartu gempa dan lencana magnitudo
 ├── theme/app_theme.dart               # warna dan tema
 └── utils/helpers.dart                 # warna dan label magnitudo
 test/widget_test.dart                  # pengujian unit model
-```
+
 
 ## Cara Menjalankan
 
-Prasyarat: [Flutter SDK](https://docs.flutter.dev/get-started/install) dan
-emulator Android atau perangkat fisik dengan koneksi internet.
+Prasyarat: Flutter SDK dan emulator Android atau perangkat fisik dengan koneksi internet.
 
-1. Clone repositori dan masuk ke foldernya:
-   ```bash
-   git clone <url-repositori>
-   cd pantau_gempa
-   ```
-2. Buat folder platform (android, ios, dll.) bila belum ada:
-   ```bash
-   flutter create .
-   ```
-3. Tambahkan izin internet agar aplikasi dapat mengakses API. Buka
-   `android/app/src/main/AndroidManifest.xml` lalu tambahkan baris berikut di
-   atas tag `<application>`:
-   ```xml
-   <uses-permission android:name="android.permission.INTERNET"/>
-   ```
-4. Unduh dependensi:
-   ```bash
-   flutter pub get
-   ```
-5. Jalankan aplikasi:
-   ```bash
-   flutter run
-   ```
-6. (Opsional) Jalankan pengujian:
-   ```bash
-   flutter test
-   ```
+
+git clone https://github.com/larizaliza/pantau_gempa_uas.git
+cd pantau_gempa_uas
+flutter pub get
+flutter run
 
 ## Catatan
 
@@ -128,4 +107,3 @@ beserta daerah dan skala MMI (ketuk kartu), dengan status loading, error, dan to
 
 - Sumber data: https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json
 - Package: http
-- Cara menjalankan: `flutter pub get` lalu `flutter run`
