@@ -38,12 +38,13 @@ Pemrograman asinkron memakai `async`/`await`, `Future`, dan `FutureBuilder`.
 
 Data berasal dari Badan Meteorologi, Klimatologi, dan Geofisika (BMKG):
 
-
+```
 GET https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json
-
+```
 
 Struktur respons (dipersingkat):
 
+```json
 {
   "Infogempa": {
     "gempa": [
@@ -62,14 +63,14 @@ Struktur respons (dipersingkat):
     ]
   }
 }
-
+```
 
 Tidak semua field dipakai. Aplikasi menampilkan field yang relevan dengan tujuan
 pemantauan gempa. Sumber data: BMKG.
 
 ## Struktur Proyek
 
-
+```
 lib/
 ├── main.dart                          # titik masuk aplikasi
 ├── models/earthquake.dart             # class model + fromJson
@@ -84,17 +85,18 @@ lib/
 ├── theme/app_theme.dart               # warna dan tema
 └── utils/helpers.dart                 # warna dan label magnitudo
 test/widget_test.dart                  # pengujian unit model
-
+```
 
 ## Cara Menjalankan
 
 Prasyarat: Flutter SDK dan emulator Android atau perangkat fisik dengan koneksi internet.
 
-
+```bash
 git clone https://github.com/larizaliza/pantau_gempa_uas.git
 cd pantau_gempa_uas
 flutter pub get
 flutter run
+```
 
 ## Catatan
 
